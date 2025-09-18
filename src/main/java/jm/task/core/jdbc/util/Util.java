@@ -1,5 +1,25 @@
 package jm.task.core.jdbc.util;
 
+
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+
 public class Util {
-    // реализуйте настройку соеденения с БД
+    private static final String URL = "jdbc:mysql://localhost:3306/table";
+    private static final String USERNAME = "root";
+    private static final String PASSWORD = "root";
+
+    public static Connection getConnection() {
+        Connection connection = null;
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver"); // загрузка JDBC драйвера
+            connection = DriverManager.getConnection(URL, USERNAME, PASSWORD); // установка соединения с БД используя переданные параметры
+        } catch (ClassNotFoundException | SQLException e) {
+            System.err.println("JDBC: Ошибка подключения к базе данных: " + e.getMessage());
+            e.printStackTrace();
+        }
+        return connection; // возращает объект Connection который используется для соединения с MySQL
+    }
 }
